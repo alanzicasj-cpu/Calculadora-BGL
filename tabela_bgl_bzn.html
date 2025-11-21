@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calculadora de Calhas BGL</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .card { background: #f2f2f2; padding: 20px; border-radius: 12px; }
+    label { font-weight: bold; }
+    select, input { width: 100%; padding: 10px; margin-top: 5px; margin-bottom: 15px; }
+    button { padding: 12px; width: 100%; font-size: 16px; border: none; border-radius: 10px; background: #007bff; color: white; font-weight: bold; }
+    #resultado { margin-top: 20px; font-size: 20px; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <h2>Calculadora de Calhas BGL</h2>
+
+  <div class="card">
+    <label for="corte">Escolha o Corte (mm)</label>
+    <select id="corte">
+      <option value="100">100 mm - R$ 3.76</option>
+      <option value="150">150 mm - R$ 5.64</option>
+      <option value="200">200 mm - R$ 7.52</option>
+      <option value="250">250 mm - R$ 9.40</option>
+      <option value="280">280 mm - R$ 10.53</option>
+      <option value="300">300 mm - R$ 11.28</option>
+      <option value="330">330 mm - R$ 12.41</option>
+      <option value="350">350 mm - R$ 13.16</option>
+      <option value="400">400 mm - R$ 15.04</option>
+      <option value="450">450 mm - R$ 16.92</option>
+      <option value="500">500 mm - R$ 18.80</option>
+      <option value="550">550 mm - R$ 20.68</option>
+      <option value="600">600 mm - R$ 22.56</option>
+      <option value="650">650 mm - R$ 24.44</option>
+      <option value="700">700 mm - R$ 26.32</option>
+      <option value="750">750 mm - R$ 28.20</option>
+      <option value="800">800 mm - R$ 30.08</option>
+      <option value="900">900 mm - R$ 33.84</option>
+      <option value="1000">1000 mm - R$ 37.60</option>
+      <option value="1200">1200 mm - R$ 45.12</option>
+    </select>
+
+    <label for="metragem">Metragem (m)</label>
+    <input id="metragem" type="text" placeholder="Ex: 5,50" />
+
+    <button onclick="calcular()">Calcular</button>
+
+    <div id="resultado"></div>
+    <div id="total" style="margin-top:15px; font-size:22px; font-weight:bold; color:#007bff;">Total acumulado: R$ 0.00</div>
+  </div>
+
+  <script>
+    const tabela = {
+      100: 3.76,
+      150: 5.64,
+      200: 7.52,
+      250: 9.40,
+      280: 10.53,
+      300: 11.28,
+      330: 12.41,
+      350: 13.16,
+      400: 15.04,
+      450: 16.92,
+      500: 18.80,
+      550: 20.68,
+      600: 22.56,
+      650: 24.44,
+      700: 26.32,
+      750: 28.20,
+      800: 30.08,
+      900: 33.84,
+      1000: 37.60,
+      1200: 45.12
+    };
+
+    let total = 0;
+
+    function calcular() {
+      const corte = document.getElementById('corte').value;
+      const metragemTexto = document.getElementById('metragem').value.trim();
+      const metragem = parseFloat(metragemTexto.replace(',', '.'));
+
+      if (isNaN(metragem) || metragem <= 0) {
+        document.getElementById('resultado').innerText = "Digite uma metragem válida.";
+        return;
+      }
+
+      const preco = tabela[corte];
+      const totalParcial = preco * metragem;
+
+      document.getElementById('resultado').innerText = `Item: R$ ${totalParcial.toFixed(2)}`;
+
+      total += totalParcial;
+      document.getElementById('total').innerText = `Total acumulado: R$ ${total.toFixed(2)}`;
+    }
+  </script>
+
+</body>
+</html>
